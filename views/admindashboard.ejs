@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link rel="stylesheet" href="/admin.css">
+<script src="/script/admin.js"></script>
+<title>Admin Dashboard</title>
+</head>
+<body>
+  <!-- Main Container for Layout -->
+  <div class="dashboard-container">
+    
+    <!-- NAVBAR -->
+    <nav class="navbar">
+      <div class="brandname">
+        <div class="logo">
+          <img src="/logo.png" alt="Logo" class="logo-img" onerror="this.src='https://via.placeholder.com/40'">
+        </div>
+        <h2>Gray Countryside Cafe Est. 2018</h2>
+      </div>
+      <div class="logout-container">
+        <a href="/logout"><button>Logout</button></a>
+      </div>
+    </nav>
+
+    <!-- Left Column: Dashboard Sidebar -->
+    <div class="sidebar">
+      <div class="search-section">
+        <input type="text" class="search" placeholder="Search menu items..." onkeyup="searchFood(this.value)">
+        <div id="menuContainer" class="menu-grid">
+          <!-- Search results will appear here dynamically -->
+        </div>
+      </div>
+      
+      <h2>Dashboard</h2>
+      <ul class="dashboard-menu">
+        <li><a href="#"><i class="fas fa-box"></i> Inventory</a></li>
+        <li><a href="#"><i class="fas fa-chart-bar"></i> Sales Reports</a></li>
+        <li><a href="#"><i class="fas fa-history"></i> Order History</a></li>
+        <li><a href="#"><i class="fas fa-users"></i> Staff</a></li>
+        <li><a href="#"><i class="fas fa-utensils"></i> Menu Management</a></li>
+        <li><a href="#"><i class="fas fa-cog"></i> Settings</a></li>
+      </ul>
+      <footer class="sidebar-footer">
+        &copy; 2026 For School Purposes Only. All rights reserved.
+      </footer>
+    </div>
+
+    <!-- Main Content Area -->
+    <div class="main-content">
+      
+      <!-- STATS SECTION -->
+      <section class="stats-container">
+        <div class="stat-card">
+          <h3>Total Orders</h3>
+          <p id="totalOrders">0</p>
+        </div>
+
+        <div class="stat-card revenue-card">
+          <div class="stat-info">
+            <h3>Total Revenue</h3>
+            <p class="revenue-amount">
+              <span id="totalRevenue" class="revenue-value">0</span>
+            </p>
+            <div class="revenue-change">
+              <i class="fas fa-arrow-up"></i>
+              <span>+₱1,056.00 Since Yesterday</span>
+            </div>
+          </div>
+          <div class="stat-icon">
+            <i class="fas fa-chart-line"></i>
+          </div>
+        </div>
+
+        <div class="stat-card">
+          <h3>Customers</h3>
+          <p id="totalCustomers">0</p>
+        </div>
+
+        <div class="stat-card">
+          <h3>Total Products</h3>
+          <p id="totalProducts">0</p>
+        </div>
+      </section>
+
+      <!-- SALES OVERVIEW -->
+      <div class="charts-container">
+        <div class="chart-card">
+          <div class="chart-header">
+            <h2>SALES OVERVIEW</h2>
+            <div class="chart-info-right">
+              <p class="total-revenue"><strong>Total Revenue:</strong> ₱3,686.80</p>
+              <p class="revenue-change-small">+₱1,056.00 Since Yesterday</p>
+            </div>
+          </div>
+          
+          <div class="chart-placeholder">
+            <div class="mock-chart">
+              <div class="chart-bars">
+                <div class="bar" style="height: 60%;"></div>
+                <div class="bar" style="height: 30%;"></div>
+                <div class="bar" style="height: 45%;"></div>
+                <div class="bar" style="height: 75%;"></div>
+                <div class="bar" style="height: 90%;"></div>
+                <div class="bar" style="height: 50%;"></div>
+                <div class="bar" style="height: 40%;"></div>
+              </div>
+              <div class="chart-labels">
+                <span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span><span>Mon</span>
+              </div>
+            </div>
+          </div>
+          
+          <div class="chart-footer">
+            <p><strong>Total Sales This Week:</strong> ₱18,460.30</p>
+            <p class="updated-time">Updated: 3:00 PM</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- DATA GRID (Inventory Status & Today's Orders) -->
+      <div class="data-grid">
+        <!-- Inventory Status -->
+        <div class="data-card">
+          <div class="data-header">
+            <h3>Inventory Status</h3>
+            <span class="status-badge">Updated 3:00 PM</span>
+          </div>
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Item</th>
+                <th>Stock</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Korean Spicy Bulgogi</td>
+                <td>5 pcs</td>
+                <td><span class="status sufficient">Sufficient</span></td>
+              </tr>
+              <tr>
+                <td>Spaghetti</td>
+                <td>2 pcs</td>
+                <td><span class="status low">Low Stock</span></td>
+              </tr>
+              <tr>
+                <td>Soda</td>
+                <td>1 L</td>
+                <td><span class="status restock">Need to Restock</span></td>
+              </tr>
+              <tr>
+                <td>French Fries</td>
+                <td>0 pcs</td>
+                <td><span class="status out">Out of Stock</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Today's Orders -->
+        <div class="data-card">
+          <div class="data-header">
+            <h3>Today's Orders</h3>
+            <a href="#" class="view-all">View All</a>
+          </div>
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Order ID</th>
+                <th>Customer</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>#001</td>
+                <td>John Doe</td>
+                <td><span class="status sufficient">Completed</span></td>
+              </tr>
+              <tr>
+                <td>#002</td>
+                <td>Jane Smith</td>
+                <td><span class="status low">Processing</span></td>
+              </tr>
+              <tr>
+                <td>#003</td>
+                <td>Bob Johnson</td>
+                <td><span class="status restock">Pending</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Top Selling Items -->
+        <div class="data-card">
+          <div class="data-header">
+            <h3>Top Selling Items</h3>
+          </div>
+          <div style="max-height: 400px; overflow-y: auto;">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Item</th>
+                  <th>Total</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody>
+               <tr><td>Korean Spicy Bulgogi (Pork)</td><td>158</td><td><span class="status sufficient">Sufficient</span></td></tr>
+               <tr><td>Korean Salt and Pepper (Pork)</td><td>158</td><td><span class="status sufficient">Sufficient</span></td></tr>
+               <tr><td>Crispy Pork Lechon Kawali</td><td>158</td><td><span class="status low">Low Stock</span></td></tr>
+               <tr><td>Cream Dory Fish Fillet</td><td>138</td><td><span class="status sufficient">Sufficient</span></td></tr>
+               <tr><td>Buttered Honey Chicken</td><td>128</td><td><span class="status sufficient">Sufficient</span></td></tr>
+               <tr><td>Buttered Spicy Chicken</td><td>128</td><td><span class="status low">Low Stock</span></td></tr>
+               <tr><td>Chicken Adobo</td><td>128</td><td><span class="status sufficient">Sufficient</span></td></tr>
+               <tr><td>Pork Shanghai</td><td>128</td><td><span class="status restock">Need Stock</span></td></tr>
+               <tr><td>Sizzling Pork Sisig</td><td>168</td><td><span class="status sufficient">Sufficient</span></td></tr>
+               <tr><td>Sizzling Liempo</td><td>168</td><td><span class="status low">Low Stock</span></td></tr>
+               <tr><td>Sizzling Porkchop</td><td>148</td><td><span class="status restock">Need Stock</span></td></tr>
+               <tr><td>Sizzling Fried Chicken</td><td>148</td><td><span class="status sufficient">Sufficient</span></td></tr>
+               <tr><td>Pancit Bihon (S)</td><td>300</td><td><span class="status sufficient">Sufficient</span></td></tr>
+               <tr><td>Pancit Bihon (M)</td><td>500</td><td><span class="status low">Low Stock</span></td></tr>
+               <tr><td>Pancit Bihon (L)</td><td>700</td><td><span class="status restock">Need Stock</span></td></tr>
+               <tr><td>Spaghetti (S)</td><td>400</td><td><span class="status sufficient">Sufficient</span></td></tr>
+               <tr><td>Spaghetti (M)</td><td>700</td><td><span class="status low">Low Stock</span></td></tr>
+               <tr><td>Spaghetti (L)</td><td>1000</td><td><span class="status out">Out of Stock</span></td></tr>
+               <tr><td>Cucumber Lemonade (Glass)</td><td>38</td><td><span class="status sufficient">Sufficient</span></td></tr>
+               <tr><td>Blue Lemonade (Glass)</td><td>38</td><td><span class="status sufficient">Sufficient</span></td></tr>
+               <tr><td>Red Tea (Glass)</td><td>38</td><td><span class="status low">Low Stock</span></td></tr>
+               <tr><td>Soda (Mismo)</td><td>28</td><td><span class="status out">Out of Stock</span></td></tr>
+               <tr><td>Cafe Americano Tall</td><td>88</td><td><span class="status sufficient">Sufficient</span></td></tr>
+               <tr><td>Cafe Latte Tall</td><td>108</td><td><span class="status low">Low Stock</span></td></tr>
+               <tr><td>Caramel Macchiato Grande</td><td>128</td><td><span class="status restock">Need Stock</span></td></tr>
+               <tr><td>Milk Tea Regular HC</td><td>68</td><td><span class="status sufficient">Sufficient</span></td></tr>
+               <tr><td>Matcha Green Tea MC</td><td>88</td><td><span class="status low">Low Stock</span></td></tr>
+               <tr><td>Cookies & Cream MC</td><td>128</td><td><span class="status restock">Need Stock</span></td></tr>
+               <tr><td>Cheesy Nachos</td><td>88</td><td><span class="status sufficient">Sufficient</span></td></tr>
+               <tr><td>French Fries</td><td>58</td><td><span class="status low">Low Stock</span></td></tr>
+               <tr><td>Sinigang (PORK)</td><td>188</td><td><span class="status sufficient">Sufficient</span></td></tr>
+               <tr><td>Special Bulalo</td><td>128</td><td><span class="status out">Out of Stock</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  
+
+</body>
+</html>
